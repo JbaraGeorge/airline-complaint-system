@@ -1,0 +1,150 @@
+# ============================================================================
+# Docker Compose Configuration
+# ============================================================================
+# This file orchestrates multiple containers (PostgreSQL + API)
+# Run with: docker-compose up
+
+version: '3.8'  # Docker Compose file format version
+
+# Define the services (containers) we need
+services:
+
+  # ========================================
+  # Service 1: PostgreSQL Database
+  # ========================================
+  db:
+    # Use official PostgreSQL 15 image from Docker Hub
+    image: postgres:15
+
+    # Container name (optional, makes it easier to reference)
+    container_name: airline_complaints_db
+
+    # Environment variables for PostgreSQL
+    environment:
+      # Root password for postgres user
+      POSTGRES_PASSWORD: 134679
+
+      # Default database (won't be used, init_db.py creates our DB)
+      POSTGRES_DB: postgres
+
+      # User (default is 'postgres')
+      POSTGRES_USER: postgres
+
+    # Persistent storage - data survives container restart
+    volumes:
+      # Named volume 'postgres_data' mounted to PostgreSQL data directory
+      # Without this, data would be lost when container stops!
+      - postgres_data:/var/lib/postgresql/data
+
+    # Port mapping (host:container)
+    # 5432 on your machine -> 5432 in container
+    ports:
+      - "5432:5432"
+
+    # Health check - tells Docker when PostgreSQL is ready
+    healthcheck:
+      # Command to check if PostgreSQL is accepting connections
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s      # Check every 5 seconds
+      timeout: 5s       # Timeout after 5 seconds
+      retries: 5        # Retry 5 times before marking as unhealthy
+
+    # Restart policy
+    restart: unless-stopped
+
+  # ========================================
+  # Service 2: API (Your Python App)
+  # ========================================
+  api:
+    # Build from Dockerfile in current directory
+    build:
+      context: .           # Build context (current directory)
+      dockerfile: Dockerfile  # Which Dockerfile to use
+
+    # Container name
+    container_name: airline_complaints_api
+
+    # Override default CMD with entrypoint script
+    # This script waits for DB, runs init_db.py, then starts API
+    command: ["./entrypoint.sh"]
+
+    # Environment variables for the API
+    environment:
+      # Database connection string
+      # IMPORTANT: Use 'db' (service name) instead of 'localhost'!
+      # Docker networking: containers talk via service names
+      DATABASE_URL: postgresql://postgres:134679@db:5432/airline_complaints
+
+      # OpenAI Configuration (from your .env)
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: gpt-4.1-mini
+      MODEL_TEMPERATURE: 0.1
+
+      # API Configuration
+      API_HOST: 0.0.0.0
+      API_PORT: 8003
+
+      # Environment
+      ENVIRONMENT: production
+
+      # Logging
+      LOG_LEVEL: INFO
+
+      # Admin key (change in production!)
+      ADMIN_SECRET_KEY: admin_secret_key_change_in_production
+
+    # Port mapping (host:container)
+    # 8003 on your machine -> 8003 in container
+    ports:
+      - "8003:8003"
+
+    # Dependencies - wait for db to start first
+    depends_on:
+      db:
+        # Wait for db to be healthy (not just started)
+        condition: service_healthy
+
+    # Restart policy
+    restart: unless-stopped
+
+    # Mount current directory (for development hot-reload)
+    # Optional: Remove in production for security
+    volumes:
+      - .:/app
+
+# ========================================
+# Volumes - Persistent Storage
+# ========================================
+volumes:
+  # Named volume for PostgreSQL data
+  # Data persists even if you delete containers!
+  postgres_data:
+    driver: local
+
+# ========================================
+# Networks (optional - Docker creates default)
+# ========================================
+# Docker automatically creates a network for services
+# Services can talk to each other using service names (db, api)
+
+# ============================================================================
+# How to use:
+#
+# Start everything:
+#   docker-compose up
+#
+# Start in background (detached mode):
+#   docker-compose up -d
+#
+# Stop everything:
+#   docker-compose down
+#
+# Stop and remove volumes (delete data):
+#   docker-compose down -v
+#
+# View logs:
+#   docker-compose logs -f
+#
+# Rebuild after code changes:
+#   docker-compose up --build
+# ============================================================================

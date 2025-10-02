@@ -1,0 +1,87 @@
+# ============================================================================
+# Python .gitignore for Airline Complaint System
+# ============================================================================
+
+# Environment Variables (CRITICAL - Contains API keys!)
+.env
+.env.local
+.env.production
+
+# Python Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / Packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database
+*.db
+*.sqlite3
+*.sql
+
+# Docker (keep docker-compose.yml and Dockerfile, ignore volumes)
+postgres_data/
+
+# Logs
+*.log
+logs/
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# LangSmith (optional)
+.langchain/
+
+# ============================================================================
+# What IS committed:
+# - Source code (*.py)
+# - Docker files (Dockerfile, docker-compose.yml, entrypoint.sh)
+# - Requirements (requirements.txt)
+# - Documentation (*.md)
+# - .env.example (template without real keys)
+# ============================================================================

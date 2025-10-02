@@ -1,0 +1,78 @@
+# ============================================================================
+# Docker Ignore File
+# ============================================================================
+# Tells Docker what files NOT to copy into the container
+# Similar to .gitignore but for Docker builds
+
+# Python virtual environment (don't need it in container)
+venv/
+env/
+ENV/
+
+# Python cache files (will be regenerated)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Testing files (don't need in production)
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git files (don't need git history in container)
+.git/
+.gitignore
+.gitattributes
+
+# Environment files (will be set by docker-compose)
+.env
+.env.local
+.env.*.local
+
+# Documentation (don't need in production container)
+*.md
+docs/
+
+# Test files
+test_*.py
+tests/
+
+# Docker files themselves (don't need inside container)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database files (PostgreSQL is separate container)
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# ============================================================================
+# Why exclude these?
+# - Smaller image size (faster builds, less storage)
+# - Security (no local credentials)
+# - Clean environment (only production files)
+# ============================================================================

@@ -1,0 +1,70 @@
+# ============================================================================
+# Airline Complaint System - Python Dependencies
+# ============================================================================
+
+# Web Framework
+fastapi==0.116.1
+uvicorn==0.35.0
+
+# Database
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+
+# Data Validation
+pydantic==2.11.7
+pydantic-settings==2.10.1
+pydantic_core==2.33.2
+
+# AI / LLM Integration
+openai==1.99.9
+langchain==0.3.27
+langchain-core==0.3.75
+langchain-openai==0.2.10
+langchain-community==0.3.29
+langchain-text-splitters==0.3.9
+
+# Optional LangChain Extensions (if needed)
+langchain-groq==0.3.7
+langchain-huggingface==0.3.1
+
+# HTTP Client
+httpx==0.28.1
+httpx-sse==0.4.1
+
+# Configuration
+python-dotenv==1.0.0
+
+# Testing
+pytest==8.4.2
+pytest-asyncio==1.1.0
+
+# ============================================================================
+# Installation Instructions
+# ============================================================================
+#
+# 1. Create virtual environment:
+#    python -m venv venv
+#
+# 2. Activate virtual environment:
+#    Windows: venv\Scripts\activate
+#    Mac/Linux: source venv/bin/activate
+#
+# 3. Install dependencies:
+#    pip install -r requirements.txt
+#
+# 4. Setup .env file with:
+#    DATABASE_URL=postgresql://user:password@localhost:5432/airline_complaints
+#    OPENAI_API_KEY=sk-proj-...
+#    OPENAI_MODEL=gpt-4.1-mini
+#
+# 5. Initialize database:
+#    python init_db.py
+#
+# 6. Run API:
+#    python -m uvicorn api:app --reload --host 0.0.0.0 --port 8003
+#
+# 7. Run tests:
+#    Unit tests (mocked): python -m pytest test_api.py -v
+#    Integration tests (real): python -m pytest test_integration.py -v -s
+#
+# ============================================================================

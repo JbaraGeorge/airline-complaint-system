@@ -1,0 +1,112 @@
+  📋 API Endpoint Examples
+
+  1. POST /api/v5/complaint - Submit Complaint
+
+  {
+    "message": "Hi, I'm John Doe, john@example.com. My luggage was lost on flight AA123.",
+    "thread_id": "optional-thread-123",
+    "user_email": "john@example.com",
+    "user_role": "user"
+  }
+
+  ---
+  2. POST /api/v5/tickets/query - Query Tickets with Role
+
+  Admin Query (sees all tickets):
+  {
+    "user_role": "admin"
+  }
+
+  User Query (sees only their tickets):
+  {
+    "user_email": "john@example.com",
+    "user_role": "user"
+  }
+
+  Response (Admin):
+  {
+    "role": "admin",
+    "access": "all_tickets",
+    "tickets": [...],
+    "count": 10
+  }
+
+  Response (User):
+  {
+    "role": "user",
+    "access": "own_tickets_only",
+    "user_email": "john@example.com",
+    "tickets": [...],
+    "count": 2
+  }
+
+  ---
+  3. GET /api/v5/admin/dashboard - Admin Dashboard
+
+  URL with Query Parameter:
+  GET http://localhost:8003/api/v5/admin/dashboard?admin_key=admin_secret_key
+
+  Response:
+  {
+    "statistics": {
+      "total_tickets": 10,
+      "open_tickets": 7,
+      "resolved_tickets": 3,
+      "critical_tickets": 1,
+      "high_priority": 4,
+      "categories": {
+        "Lost Baggage": 5,
+        "Flight Delay": 3,
+        "Safety Concern": 2
+      }
+    },
+    "unique_users": 5,
+    "recent_tickets": [...]
+  }
+
+  ---
+  4. GET /api/v5/tickets - Get All Tickets
+
+  GET http://localhost:8003/api/v5/tickets
+
+  Response:
+  {
+    "tickets": [...],
+    "count": 10
+  }
+
+  ---
+  5. GET /api/v5/user/{email}/tickets - Get User's Tickets
+
+  GET http://localhost:8003/api/v5/user/john@example.com/tickets
+
+  Response:
+  {
+    "user_email": "john@example.com",
+    "tickets": [...],
+    "count": 2
+  }
+
+  ---
+  6. GET /api/v5/thread/{thread_id}/history - Get Conversation
+
+  GET http://localhost:8003/api/v5/thread/thread_abc123/history
+
+  Response:
+  {
+    "thread_id": "thread_abc123",
+    "conversation_history": [
+      {
+        "role": "user",
+        "content": "My luggage was lost",
+        "timestamp": "2025-10-01T10:00:00"
+      },
+      {
+        "role": "assistant",
+        "content": "I'll help you...",
+        "timestamp": "2025-10-01T10:00:01"
+      }
+    ],
+    "message_count": 6,
+    "has_checkpoints": false
+  }
