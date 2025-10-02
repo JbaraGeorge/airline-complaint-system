@@ -80,9 +80,9 @@ services:
       OPENAI_MODEL: gpt-4.1-mini
       MODEL_TEMPERATURE: 0.1
 
-      # API Configuration
+      # API Configuration (GCP Cloud Run compatible)
       API_HOST: 0.0.0.0
-      API_PORT: 8003
+      PORT: 8080
 
       # Environment
       ENVIRONMENT: production
@@ -94,9 +94,9 @@ services:
       ADMIN_SECRET_KEY: admin_secret_key_change_in_production
 
     # Port mapping (host:container)
-    # 8003 on your machine -> 8003 in container
+    # 8080 on your machine -> 8080 in container (GCP Cloud Run default)
     ports:
-      - "8003:8003"
+      - "8080:8080"
 
     # Dependencies - wait for db to start first
     depends_on:

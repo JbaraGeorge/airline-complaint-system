@@ -420,4 +420,5 @@ async def root():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("api:app", host="0.0.0.0", port=8003, reload=True)
+    port = int(os.getenv("PORT", "8080"))  # GCP Cloud Run uses PORT env var, defaults to 8080
+    uvicorn.run("api:app", host="0.0.0.0", port=port, reload=True)

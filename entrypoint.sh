@@ -67,8 +67,8 @@ fi
 # ============================================================================
 echo ""
 echo "[3/3] Starting API server..."
-echo "   API will be available at http://localhost:8003"
-echo "   Documentation at http://localhost:8003/docs"
+echo "   API will be available at http://localhost:\${PORT:-8080}"
+echo "   Documentation at http://localhost:\${PORT:-8080}/docs"
 echo ""
 echo "========================================="
 echo "API Starting..."
@@ -76,9 +76,9 @@ echo "========================================="
 
 # Start the API using uvicorn
 # --host 0.0.0.0 = Listen on all interfaces (accessible from outside container)
-# --port 8003 = Use port 8003
+# --port ${PORT:-8080} = Use PORT env var (GCP Cloud Run) or default to 8080
 # --reload = Auto-reload on code changes (good for development)
-exec python -m uvicorn api:app --host 0.0.0.0 --port 8003 --reload
+exec python -m uvicorn api:app --host 0.0.0.0 --port ${PORT:-8080} --reload
 
 # ============================================================================
 # Notes:

@@ -10,6 +10,7 @@ from psycopg2 import sql
 from sqlalchemy import create_engine
 from src.models_orm import Base
 from src.database_with_checkpointing import DatabaseWithCheckpointing
+from urllib.parse import unquote
 
 # Load environment variables
 load_dotenv()
@@ -27,7 +28,7 @@ def create_database_if_not_exists():
     host_port = host_db[0].split(':')
 
     username = user_pass[0]
-    password = user_pass[1] if len(user_pass) > 1 else ''
+    password = unquote(user_pass[1]) if len(user_pass) > 1 else ''  # URL-decode password
     host = host_port[0]
     port = host_port[1] if len(host_port) > 1 else '5432'
     database = host_db[1]

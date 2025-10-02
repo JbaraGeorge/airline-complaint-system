@@ -38,18 +38,18 @@ COPY . .
 # We'll create this script next
 RUN chmod +x entrypoint.sh
 
-# Step 9: Expose port 8003
-# This tells Docker that the app uses port 8003
+# Step 9: Expose port 8080 (GCP Cloud Run default)
+# This tells Docker that the app uses port 8080
 # Doesn't actually publish the port (docker-compose does that)
-EXPOSE 8003
+EXPOSE 8080
 
 # Step 10: Set environment variables (can be overridden by docker-compose)
 ENV PYTHONUNBUFFERED=1
 ENV ENVIRONMENT=production
 
 # Step 11: Default command (will be overridden by entrypoint.sh in docker-compose)
-# Uses PORT environment variable if set (for Cloud Run), defaults to 8003
-CMD exec uvicorn api:app --host 0.0.0.0 --port ${PORT:-8003}
+# Uses PORT environment variable if set (for Cloud Run), defaults to 8080
+CMD exec uvicorn api:app --host 0.0.0.0 --port ${PORT:-8080}
 
 # ============================================================================
 # How this works:
