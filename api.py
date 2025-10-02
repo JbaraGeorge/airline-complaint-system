@@ -82,6 +82,12 @@ class ComplaintResponse(BaseModel):
     status: str
 
 
+class TicketQueryRequest(BaseModel):
+    """Request model for querying tickets by role"""
+    user_email: Optional[str] = Field(None, description="User email (required for non-admin users)", example="customer@example.com")
+    user_role: str = Field("user", description="User role: 'admin' or 'user'", example="user")
+
+
 def process_complaint_simple(message: str, thread_id: str, db: DatabaseWithCheckpointing, processor: TrustCallProcessor, user_email: str, user_role: str = "user") -> Dict[str, Any]:
     """
     Simplified process using TrustCall's action-based approach
@@ -291,15 +297,15 @@ async def clear_thread_history(thread_id: str):
 
 
 @app.post("/api/v5/tickets/query")
-async def query_tickets_with_role(request: Dict[str, Any]):
+async def query_tickets_with_role(request: TicketQueryRequest):
     """
     Query tickets based on user role
     - Admin: Can see all tickets
     - User: Can only see their own tickets
     """
     try:
-        user_email = request.get("user_email")
-        user_role = request.get("user_role", "user")
+        user_email = request.user_email
+        user_role = request.user_role
 
         if user_role == "admin":
             # Admin can see all tickets

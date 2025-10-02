@@ -1,0 +1,79 @@
+# ============================================================================
+# .gcloudignore - Files to exclude when deploying to Google Cloud
+# ============================================================================
+# Similar to .gitignore but for GCP deployments
+# Reduces deployment size and improves upload speed
+
+# Git
+.git
+.gitignore
+
+# Python
+venv/
+env/
+ENV/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Environment files (IMPORTANT - Don't upload secrets!)
+.env
+.env.local
+.env.production
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+test_*.py
+TEST_RESULTS.md
+
+# Docker (not needed on Cloud Run)
+docker-compose.yml
+.dockerignore
+Dockerfile.dev
+
+# Documentation
+README.md
+DOCKER_README.md
+*.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Database
+*.db
+*.sqlite3
+postgres_data/
+
+# Logs
+*.log
+logs/
+
+# Other
+endpts examples
+*.tmp
+*.bak
+
+# ============================================================================
+# What WILL be deployed:
+# - Python source code (*.py)
+# - requirements.txt
+# - Dockerfile (Cloud Run needs this)
+# - src/ directory
+# - Any other necessary code files
+# ============================================================================

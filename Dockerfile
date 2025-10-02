@@ -48,7 +48,8 @@ ENV PYTHONUNBUFFERED=1
 ENV ENVIRONMENT=production
 
 # Step 11: Default command (will be overridden by entrypoint.sh in docker-compose)
-CMD ["python", "api.py"]
+# Uses PORT environment variable if set (for Cloud Run), defaults to 8003
+CMD exec uvicorn api:app --host 0.0.0.0 --port ${PORT:-8003}
 
 # ============================================================================
 # How this works:
